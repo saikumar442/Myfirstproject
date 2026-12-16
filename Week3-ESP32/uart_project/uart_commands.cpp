@@ -12,11 +12,8 @@ void setup()
     pinMode(LED_PIN, OUTPUT);
     digitalWrite(LED_PIN, LOW);
 
-    Serial.println("ESP32 UART Command Handler");
-    Serial.println("Available commands:");
-    Serial.println("led_on");
-    Serial.println("led_off");
-    Serial.println("status");
+    Serial.println("UART LED Control Started");
+    Serial.println("Type: led_on, led_off, status");
 }
 
 void loop()
@@ -38,14 +35,9 @@ void loop()
         }
         else if (command == "status")
         {
-            if (digitalRead(LED_PIN) == HIGH)
-            {
-                Serial.println("LED STATUS: ON");
-            }
-            else
-            {
-                Serial.println("LED STATUS: OFF");
-            }
+            Serial.println(digitalRead(LED_PIN) == HIGH
+                               ? "LED STATUS: ON"
+                               : "LED STATUS: OFF");
         }
         else
         {

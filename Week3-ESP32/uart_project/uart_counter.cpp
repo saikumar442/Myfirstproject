@@ -4,7 +4,7 @@
 unsigned long previousMillis = 0;
 const unsigned long interval = 1000;
 
-int counter = 0;
+uint32_t counter = 0;
 
 void setup()
 {
